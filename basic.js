@@ -24,12 +24,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/exercises', exerciseRoutes);
 
-// Fix For Vercel Deployment (404 Error)
-if (process.env.NODE_ENV !== 'production') {
-  app.listen(port, () => {
-    console.log(`Server is listening on port ${port}`);
-  });
-}
+app.listen(port, () => {
+  console.log(`Server is listening on port ${port}`);
+});
 
 // Ensure the Express App is exported for Vercel
 module.exports = app;
